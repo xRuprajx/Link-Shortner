@@ -1,0 +1,17 @@
+Start mongoDB and other services:
+
+docker compose up --build
+
+
+
+
+Serve static frontend on http://localhost:8080
+
+npx serve frontend -l 8080
+
+
+
+
+To stop everything later:
+
+docker compose down

@@ -1,0 +1,17 @@
+{
+  "name": "csi303-api-gateway",
+  "version": "1.0.0",
+  "description": "API Gateway for URL Shortener & Link Analytics Microservice Platform",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-http-proxy": "^2.1.0",
+    "express-rate-limit": "^7.5.0"
+  }
+}

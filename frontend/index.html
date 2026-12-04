@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Shortener &amp; Analytics - CSI303</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>URL Shortener &amp; Link Analytics</h1>
+      <div class="config-bar">
+        <label>
+          Gateway:
+          <input type="text" id="gatewayUrlInput" value="http://localhost:3000" />
+        </label>
+        <label>
+          API Key:
+          <input type="password" id="apiKeyInput" value="csi303-secret-key" />
+        </label>
+        <button type="button" id="saveConfigBtn">Connect</button>
+        <span id="connectionBadge">Checking...</span>
+      </div>
+    </header>
+
+    <p id="statusMsg" class="status-msg"></p>
+
+    <!-- Shorten Form -->
+    <section class="box">
+      <h2>Shorten a URL</h2>
+      <form id="shortenForm" class="form-inline">
+        <input type="url" id="longUrlInput" placeholder="https://example.com" required />
+        <input type="text" id="customCodeInput" placeholder="Custom code (optional)" pattern="[a-zA-Z0-9_-]{3,24}" />
+        <button type="submit">Shorten</button>
+      </form>
+      <div id="shortenResult" class="result-box hidden">
+        Short URL: <a id="shortResultLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copyResultBtn">Copy</button>
+      </div>
+    </section>
+
+    <!-- Basic Charts: Daily Target Gauge & Browser/Device Pie Chart -->
+    <section class="charts-row">
+      <div class="box chart-box">
+        <div class="box-head">
+          <h2>Daily Clicks Gauge (<span id="activeScopeLabel">All Links</span>)</h2>
+          <label class="small-label">
+            Target:
+            <input type="number" id="dailyTargetInput" min="1" value="100" />
+          </label>
+        </div>
+        <canvas id="gaugeCanvas" width="260" height="160"></canvas>
+        <p class="chart-caption">
+          Today: <strong id="todayClicksValue">0</strong> | Total: <strong id="totalClicksValue">0</strong>
+        </p>
+      </div>
+
+      <div class="box chart-box">
+        <div class="box-head">
+          <h2>Distribution Pie Chart</h2>
+          <select id="dimensionSelect" aria-label="Distribution type">
+            <option value="browserBreakdown">Browsers</option>
+            <option value="deviceBreakdown">Devices</option>
+          </select>
+        </div>
+        <div class="pie-area">
+          <canvas id="pieCanvas" width="180" height="180"></canvas>
+          <ul id="pieLegend" class="legend-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links Table -->
+    <section class="box">
+      <div class="box-head">
+        <h2>Links (<span id="linksCount">0</span>)</h2>
+        <div class="table-tools">
+          <button type="button" id="scopeAllBtn">Show All Stats</button>
+          <button type="button" id="togglePollingBtn">Pause Auto-Refresh</button>
+          <span class="small-label">Refresh in <span id="pollCountdown">5</span>s</span>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Short Link</th>
+            <th>Original URL</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="linksTableBody">
+          <tr>
+            <td colspan="3">Loading links...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      <span id="bomInfo"></span>
+    </footer>
+  </div>
+
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
